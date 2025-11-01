@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secure Hash Algorithm (SHA) — Research Overview</title>
+  <link rel="stylesheet" href="sha.css">
+  
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Secure Hash Algorithm (SHA) Family</h1>
+        <div class="subtitle">A brief overview of SHA-0, SHA-1, SHA-2, and SHA-3</div>
+      </div>
+      <a href="https://github.com/MhmdTls/java-sha-hasher" target="_blank" class="btn">View on GitHub</a>
+    </header>
+
+    <section class="card">
+      <h2>🔍 Overview</h2>
+      <p>The <strong>Secure Hash Algorithm (SHA)</strong> family plays a vital role in modern cybersecurity by ensuring data integrity and authentication across networks and applications.  
+      This research highlights the evolution and structure of <strong>SHA-0</strong>, <strong>SHA-1</strong>, <strong>SHA-2</strong>, and <strong>SHA-3</strong>, outlining their improvements, use cases, and impact on data protection.</p>
+    </section>
+
+    <section class="card">
+      <h2>🧩 Evolution of the SHA Family</h2>
+      <ul>
+        <li><strong>SHA-0 (1993):</strong> The first version, quickly deprecated due to collision vulnerabilities.</li>
+        <li><strong>SHA-1 (1995):</strong> Improved structure but later found insecure against modern attacks.</li>
+        <li><strong>SHA-2 (2001):</strong> A family of six algorithms (SHA-224, 256, 384, 512, 512/224, 512/256) offering stronger resistance to collisions and better performance.</li>
+        <li><strong>SHA-3 (2015):</strong> Based on the Keccak algorithm; introduces a sponge construction for higher flexibility and future-proof security.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>⚙️ Key Features of SHA-2</h2>
+      <ul>
+        <li>Produces hash values from 224 to 512 bits.</li>
+        <li>Enhanced collision resistance and logical complexity.</li>
+        <li>Allows multiple security levels for different applications.</li>
+        <li>Widely used in SSL/TLS, blockchain, and password hashing.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>💻 Implementation Summary</h2>
+      <p>A sample implementation was created in <strong>Java</strong> using the <code>MessageDigest</code> class to generate hashes with multiple SHA-2 functions.  
+      Each version was tested to demonstrate the relationship between input data, block size, and resulting hash outputs.</p>
+      <pre><code>// Example snippet (Java)
+MessageDigest md = MessageDigest.getInstance("SHA-256");
+byte[] hashBytes = md.digest(input.getBytes(StandardCharsets.UTF_8));
+StringBuilder sb = new StringBuilder();
+for (byte b : hashBytes) {
+    sb.append(String.format("%02x", b));
+}
+System.out.println("SHA-256: " + sb.toString());
+</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>🔒 Applications</h2>
+      <ul>
+        <li><strong>SHA-1:</strong> Data integrity checks and legacy digital signatures.</li>
+        <li><strong>SHA-2:</strong> Digital certificates, SSL/TLS encryption, and blockchain.</li>
+        <li><strong>SHA-3:</strong> Advanced cryptographic protocols and secure random generation.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🧠 Conclusion</h2>
+      <p>The SHA family demonstrates how cryptographic standards evolve to counter new threats.  
+      While <strong>SHA-0</strong> and <strong>SHA-1</strong> are obsolete, <strong>SHA-2</strong> and <strong>SHA-3</strong> remain the foundation of secure communication and data integrity today — setting the stage for future algorithms like <strong>SHA-4</strong>.</p>
+    </section>
+
+    <footer>© 2025 Mohammad Tlais — Research Summary: Secure Hash Algorithm (SHA) Family</footer>
+  </div>
+</body>
+</html>

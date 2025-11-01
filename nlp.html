@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sentiment Analysis with NLTK — Project & Research</title>
+  
+  <link rel="stylesheet" href="nlp.css">
+  <meta name="description" content="University NLP project: sentiment analysis using NLTK and VADER. Code, explanation, tools, and GitHub link." />
+  
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Sentiment Analysis with NLTK</h1>
+        <div class="subtitle">University NLP project — VADER-based sentiment analyzer (Python)</div>
+      </div>
+
+      <div class="btn-row">
+        <a id="githubBtn" class="btn" href="https://github.com/MhmdTls/nlp-sentiment-analysis" target="_blank" rel="noopener">View on GitHub</a>
+        <button id="downloadBtn" class="btn ghost" title="Download the Python file">Download .py</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div class="meta"><span class="badge">NLP · NLTK · VADER · JSON</span></div>
+            <h2>Overview</h2>
+            <p class="small">This project demonstrates a simple sentiment analysis tool implemented with Python and <strong>NLTK's VADER</strong>. It was created as part of a university assignment to explore NLP fundamentals, sentiment scoring, and result export. The implementation supports multiple text inputs, classifies sentiment as <em>Positive</em>, <em>Negative</em>, or <em>Neutral</em>, and can save results to a JSON file.</p>
+          </div>
+        </div>
+
+        <h3>Tools & libraries</h3>
+        <ul>
+          <li><strong>Python</strong> — core language used.</li>
+          <li><strong>NLTK</strong> — Natural Language Toolkit for NLP utilities and VADER model.</li>
+          <li><strong>VADER</strong> — rule-based sentiment analyzer tuned for social text.</li>
+          <li><strong>JSON</strong> — output serialization format for saving results.</li>
+        </ul>
+
+        <h3>How it works (brief)</h3>
+        <p class="small">The program loads VADER's lexicon, computes polarity scores for each text, and uses the compound score to determine sentiment:</p>
+        <ul>
+          <li><code>compound ≥ 0.05</code> → Positive</li>
+          <li><code>compound ≤ -0.05</code> → Negative</li>
+          <li>otherwise → Neutral</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="code-heading">
+        <div class="code-header">
+          <div>
+            <h2 id="code-heading" style="margin:0">Sentiment Analyzer — Code</h2>
+            <div class="small">Click <strong>Copy</strong> to copy the script, or <strong>Download .py</strong> to save it locally.</div>
+          </div>
+          <div class="code-actions">
+            <button id="copyBtn" class="icon-btn">Copy</button>
+            <button id="downloadInlineBtn" class="icon-btn">Download</button>
+          </div>
+        </div>
+
+        <pre id="codeBlock"><code># sentiment_analyzer.py
+import nltk
+from nltk.sentiment.vader import SentimentIntensityAnalyzer
+import json
+
+# download the vader lexicon the first time (uncomment if needed)
+# nltk.download('vader_lexicon')
+
+sid = SentimentIntensityAnalyzer()
+
+def analyze_sentiment(text):
+    scores = sid.polarity_scores(text)
+    if scores['compound'] >= 0.05:
+        sentiment = 'Positive'
+    elif scores['compound'] <= -0.05:
+        sentiment = 'Negative'
+    else:
+        sentiment = 'Neutral'
+    return sentiment, scores
+
+def analyze_multiple_texts(texts):
+    results = []
+    for text in texts:
+        sentiment, scores = analyze_sentiment(text)
+        results.append({
+            'text': text,
+            'sentiment': sentiment,
+            'scores': scores
+        })
+    return results
+
+def save_results_to_file(results, filename):
+    with open(filename, 'w') as f:
+        json.dump(results, f, indent=4)
+
+def main():
+    print("Welcome to the Sentiment Analyzer!")
+    
+    texts = []
+    while True:
+        user_text = input("Please enter the text you want to analyze (or type 'done' to finish): ")
+        if user_text.lower() == 'done':
+            break
+        texts.append(user_text)
+    
+    if texts:
+        results = analyze_multiple_texts(texts)
+        
+        print("\\nSentiment Analysis Results:")
+        for result in results:
+            print("\\nText:", result['text'])
+            print("Sentiment:", result['sentiment'])
+            print("Scores:", result['scores'])
+        
+        save_choice = input("\\nDo you want to save the results to a file? (yes/no): ")
+        if save_choice.lower() == 'yes':
+            filename = input("Enter the filename (with .json extension): ")
+            save_results_to_file(results, filename)
+            print(f"Results saved to {filename}")
+        else:
+            print("Results not saved.")
+    else:
+        print("No text entered for analysis.")
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </section>
+
+      <section class="card">
+        <h3>Example output</h3>
+        <pre><code>Please enter the text you want to analyze (or type 'done' to finish): I love this product!
+Please enter the text you want to analyze (or type 'done' to finish): It's terrible and overpriced.
+Please enter the text you want to analyze (or type 'done' to finish): done
+
+Sentiment Analysis Results:
+
+Text: I love this product!
+Sentiment: Positive
+Scores: {'neg': 0.0, 'neu': 0.3, 'pos': 0.7, 'compound': 0.85}
+
+Text: It's terrible and overpriced.
+Sentiment: Negative
+Scores: {'neg': 0.68, 'neu': 0.32, 'pos': 0.0, 'compound': -0.75}</code></pre>
+
+        <h3>Conclusion</h3>
+        <p class="small">This simple project is a practical introduction to sentiment analysis using rule-based models (VADER). It can be extended by integrating ML classifiers, preprocessing steps (tokenization, lemmatization), or by applying it to datasets (tweets, reviews) for evaluation and visualization.</p>
+      </section>
+    </main>
+
+    
+  </div>
+
+  <script>
+    
+    const GITHUB_URL = "https://github.com/MhmdTls/nlp-sentiment-analysis";
+    document.getElementById('githubBtn').href = GITHUB_URL;
+    document.getElementById('githubBtn').target = "_blank";
+
+    
+    const copyBtn = document.getElementById('copyBtn');
+    const codeBlock = document.getElementById('codeBlock').innerText;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeBlock);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(()=> copyBtn.textContent = "Copy", 1600);
+      } catch (e) {
+        copyBtn.textContent = "Failed";
+        setTimeout(()=> copyBtn.textContent = "Copy", 1600);
+      }
+    });
+
+    
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: 'text/x-python;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(()=> {
+        URL.revokeObjectURL(link.href);
+        link.remove();
+      }, 100);
+    }
+
+    const downloadBtn = document.getElementById('downloadBtn');
+    const downloadInlineBtn = document.getElementById('downloadInlineBtn');
+
+    downloadBtn.addEventListener('click', () => {
+      downloadText('sentiment_analyzer.py', codeBlock);
+    });
+    downloadInlineBtn.addEventListener('click', () => {
+      downloadText('sentiment_analyzer.py', codeBlock);
+      downloadInlineBtn.textContent = 'Downloaded ✓';
+      setTimeout(()=> downloadInlineBtn.textContent = 'Download', 1400);
+    });
+
+    
+    document.getElementById('githubBtn').addEventListener('click', () => {
+      
+    });
+  </script>
+</body>
+</html>
